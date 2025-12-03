@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paragraph Tbilisi – Email Signature Generator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --brand: rgb(81, 40, 79);
+    --brand-600: #4e214d;
+    --ink: #1f1f1f;
+    --muted: #6b6b6b;
+    --bg: #f7f7f9;
+    --card: #ffffff;
+    --ring: rgba(81,40,79,.15);
+    --radius: 12px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", Helvetica, "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol", sans-serif;
+    color: var(--ink);
+    background: radial-gradient(1000px 700px at 80% -200px, rgba(81,40,79,.06), transparent 70%) , var(--bg);
+    min-height:100svh;
+    display:grid;
+    place-items:center;
+    padding: 24px;
+  }
+
+  .shell{
+    width: min(1100px, 100%);
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 22px;
+  }
+
+  .brandbar{
+    grid-column: 1 / -1;
+    background: linear-gradient(90deg, var(--brand), #aa6ea8);
+    color:#fff;
+    padding: 14px 18px;
+    border-radius: 14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow: 0 6px 24px rgba(81,40,79,.25);
+  }
+  .brandbar h1{
+    font-size: 18px;
+    letter-spacing:.2px;
+    font-weight: 600;
+    margin:0;
+  }
+  .brandbar small{
+    opacity:.9;
+    font-weight:500;
+  }
+
+  .card{
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow:
+      0 1px 2px rgba(17, 12, 46, .08),
+      0 10px 30px rgba(81,40,79,.08);
+    border: 1px solid #eee;
+  }
+
+  /* Left column – form */
+  .panel{ padding: 18px; }
+  .panel h2{
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .field{ margin: 0 0 12px; }
+  .field label{
+    display:block;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 6px;
+    letter-spacing: .02em;
+  }
+  .field input{
+    width: 100%;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid #dadada;
+    padding: 0 12px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field input:focus{
+    border-color: var(--brand);
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+
+  .toolbar{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .btn{
+    appearance: none;
+    border: 1px solid transparent;
+    background: var(--brand);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .04s ease, box-shadow .2s ease, background .2s ease;
+    box-shadow: 0 6px 16px rgba(81,40,79,.22);
+  }
+  .btn:hover{ background: var(--brand-600); }
+  .btn:active{ transform: translateY(1px); }
+  .btn.secondary{
+    background: #fff;
+    color: var(--brand);
+    border-color: #e7dfe7;
+    box-shadow: 0 6px 16px rgba(81,40,79,.06);
+  }
+
+  /* Right column – live preview */
+  .preview{
+    padding: 18px;
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+  }
+  .preview .tip{
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .sig-wrap{
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  /* Toast */
+  .toast{
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    translate: -50% 20px;
+    opacity: 0;
+    background: #1f8b4c;
+    color:#fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    transition: .25s ease;
+    z-index: 50;
+  }
+  .toast.show{ opacity: 1; translate: -50% 0; }
+
+  #nameInput, #jobInput{ text-transform: uppercase; }
+
+  @media (max-width: 880px){
+    .shell{ grid-template-columns: 1fr; }
+    .brandbar{ border-radius: 12px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="shell">
+    <div class="brandbar card">
+      <h1 style="color: rgb(81,40,79)">Paragraph Tbilisi — Signature Generator</h1>
+    </div>
+
+    <!-- Left: Controls -->
+    <div class="panel card">
+      <h2>Details</h2>
+
+      <div class="field">
+        <label for="nameInput">Full name</label>
+        <input id="nameInput" type="text" placeholder="Name Surname" value="Name Surname" />
+      </div>
+
+      <div class="field">
+        <label for="jobInput">Job title</label>
+        <input id="jobInput" type="text" placeholder="Job Title" value="Job Title" />
+      </div>
+
+      <div class="field">
+        <label for="phoneInput">Mobile (numbers only)</label>
+        <input id="phoneInput" type="text" placeholder="XXX XXX XXX" value="XXX XXX XXX" />
+      </div>
+
+      <div class="toolbar">
+        <button class="btn" id="copyBtn">Copy signature</button>
+        <button class="btn secondary" id="resetBtn">Reset</button>
+        <button class="btn secondary" id="gmailBtn">Open Gmail settings</button>
+      </div>
+    </div>
+
+    <!-- Right: Live preview -->
+    <div class="preview card">
+      <div class="tip">Live preview (select/copy is automatic when you click “Copy signature”):</div>
+
+      <div class="sig-wrap">
+        <!-- SIGNATURE WITH INLINE (GMAIL-SAFE) STYLES -->
+        <div id="sig" style="max-width:487px; color:rgb(81,40,79); line-height:1.44; font-family:Arial,sans-serif;">
+          <div>
+            <span id="sigName"
+              style="background-color:transparent; color:rgb(81,40,79); font-family:'Times New Roman',Times,serif; font-size:15pt;">
+              NAME SURNAME
+            </span>
+          </div>
+
+          <p style="margin-top:0pt; margin-bottom:0pt;">
+            <span id="sigJob" style="font-size:9pt; font-family:Arial,sans-serif; color:rgb(81,40,79); background-color:transparent;">
+              JOB TITLE
+            </span>
+          </p>
+
+          <p style="margin-top:0pt; margin-bottom:0pt;">
+            <span style="font-size:9pt; font-family:Arial,sans-serif; color:rgb(81,40,79); background-color:transparent;">
+              &nbsp;____&nbsp;
+            </span>
+          </p>
+
+          <p style="margin-top:0pt; margin-bottom:0pt;">
+            <span style="font-size:9pt; font-family:Arial,sans-serif; color:rgb(81,40,79); background-color:transparent;">
+              Paragraph Freedom Square, a Luxury Collection Hotel, Tbilisi
+            </span>
+          </p>
+
+          <p style="margin-top:0pt; margin-bottom:0pt;">
+            <span style="font-size:9pt; font-family:Arial,sans-serif; color:rgb(81,40,79); background-color:transparent;">
+              2 Lado Gudiashvili St, Tbilisi, 0105 Georgia
+            </span>
+          </p>
+
+          <p style="margin-top:0pt; margin-bottom:0pt;">
+            <span style="font-size:9pt; font-family:Arial,sans-serif; color:rgb(81,40,79); background-color:transparent;">
+              M +995 <span id="sigPhone">XXX XXX XXX</span>
+            </span>
+          </p>
+
+          <p style="margin-top:0pt; margin-bottom:0pt;">
+            <span style="border:none; display:inline-block; overflow:hidden; width:487px; height:23px;">
+              <img
+                src="https://lh7-qw.googleusercontent.com/docsz/AD_4nXfMa1OPcERGuKq7L8UEtxvCtSQSP3p2SmTssn13002NZUAnDDzMLJDqmE8s2KKvfXMietDtQagG8UL4ULvGUKs5_PYv1pIerScaDKdGgrpFgA2eayVOBHTU-rgQpew-ZqSUEW1R?key=9n-r1OqPqtE-2ErMkyfsfbwd"
+                width="487" height="23" style="margin-left:0px; margin-top:0px; border:0;" alt="THE LUXURY COLLECTION HOTELS & RESORTS" />
+            </span>
+          </p>
+
+          <p style="margin-top:0pt; margin-bottom:0pt;">
+            <a
+              href="https://www.marriott.com/en-us/hotels/tbslc-paragraph-freedom-square-a-luxury-collection-hotel-tbilisi/overview/"
+              target="_blank" rel="noopener">
+              <span style="font-size:10pt; font-family:Arial,sans-serif; color:rgb(17,85,204); background-color:transparent;">
+                <span style="border:none; display:inline-block; overflow:hidden; width:487px;">
+                  <img
+                    src="https://lh7-qw.googleusercontent.com/docsz/AD_4nXf4ZPboeqkULCiwUHWw2Ay9ybnUPoloBhmDisykan1ebDPL9wixiKt-F6Dsfg-bvi0i9sya-mML_1_x-Hrb7JkG0CAI5qQXGljF8PQtht4FjOacFStOuwwZGAqPu3CP4y4?key=loDwfdUum_n7TbB0LeZ4hQ"
+                    width="487" style="margin-left:0px; margin-top:0px; border:0;" alt="Spa Experience Banner" />
+                </span>
+              </span>
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="tip">Pro tip: after copying, open Gmail ▸ Settings ▸ Signature ▸ <em>Create new</em> and paste.</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Signature copied to clipboard!</div>
+
+<script>
+  const nameInput  = document.getElementById('nameInput');
+  const jobInput   = document.getElementById('jobInput');
+  const phoneInput = document.getElementById('phoneInput');
+
+  const sig        = document.getElementById('sig');
+  const sigName    = document.getElementById('sigName');
+  const sigJob     = document.getElementById('sigJob');
+  const sigPhone   = document.getElementById('sigPhone');
+
+  const copyBtn  = document.getElementById('copyBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const gmailBtn = document.getElementById('gmailBtn');
+  const toast    = document.getElementById('toast');
+
+  const toUpper = s => (s || '').trim().toLocaleUpperCase('en-US');
+
+  // --- PHONE HELPER ---
+  function formatPhone(raw){
+    // remove everything except digits
+    const digits = raw.replace(/\D/g, '').slice(0, 9);
+    // group as XXX XXX XXX
+    const parts = digits.match(/.{1,3}/g) || [];
+    return parts.join(' ');
+  }
+
+  function sync(){
+    sigName.textContent  = toUpper(nameInput.value) || 'NAME SURNAME';
+    sigJob.textContent   = toUpper(jobInput.value)  || 'JOB TITLE';
+
+    const formatted = formatPhone(phoneInput.value);
+    sigPhone.textContent = formatted || 'XXX XXX XXX';
+  }
+
+  nameInput.addEventListener('input', sync);
+  jobInput.addEventListener('input', sync);
+
+  phoneInput.addEventListener('input', () => {
+    const formatted = formatPhone(phoneInput.value);
+    phoneInput.value = formatted;  // live formatting inside the input
+    sync();
+  });
+
+  // initialize defaults
+  nameInput.value  = '';
+  jobInput.value   = '';
+  phoneInput.value = '';
+  sync();
+
+  // Copy as rich HTML
+  async function copySignature(){
+    const html = sig.outerHTML;
+
+    if (navigator.clipboard && window.ClipboardItem) {
+      try{
+        const item = new ClipboardItem({
+          'text/html': new Blob([html], {type: 'text/html'}),
+          'text/plain': new Blob([sig.innerText], {type: 'text/plain'})
+        });
+        await navigator.clipboard.write([item]);
+        showToast();
+        return;
+      }catch(e){ /* fallback below */ }
+    }
+
+    const range = document.createRange();
+    range.selectNode(sig);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    document.execCommand('copy');
+    sel.removeAllRanges();
+    showToast();
+  }
+
+  function showToast(){
+    toast.classList.add('show');
+    setTimeout(()=> toast.classList.remove('show'), 2200);
+  }
+
+  copyBtn.addEventListener('click', copySignature);
+
+  resetBtn.addEventListener('click', () => {
+    nameInput.value  = '';
+    jobInput.value   = '';
+    phoneInput.value = '';
+    sync();
+  });
+
+  gmailBtn.addEventListener('click', () => {
+    window.open('https://mail.google.com/mail/u/0/#settings/general', '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
